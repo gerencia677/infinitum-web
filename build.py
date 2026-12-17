@@ -101,6 +101,15 @@ def main():
 
     shutil.copytree(ASSETS, SALIDA / "assets")
 
+    # Paginas sueltas que no salen del armado (presentacion de compania,
+    # borradores no listados). Viven en extras/ y se copian tal cual, para
+    # que vaciar docs/ no las borre. 17-dic-2026.
+    EXTRAS = RAIZ / "extras"
+    if EXTRAS.is_dir():
+        for hijo in EXTRAS.iterdir():
+            if hijo.is_dir():
+                shutil.copytree(hijo, SALIDA / hijo.name)
+
     archivos = sorted(PAGINAS.glob("*.html"))
     if not archivos:
         sys.exit("No hay paginas en pages/")
